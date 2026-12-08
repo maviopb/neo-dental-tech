@@ -838,3 +838,29 @@ h1 span {
     }
 
 }
+
+/* ========================================
+   CORREÇÃO MOBILE — SAFARI / IOS
+======================================== */
+
+@media (max-width: 768px) {
+
+    img[src*="doutor"] {
+        filter: none !important;
+        -webkit-filter: none !important;
+
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+
+        opacity: 1 !important;
+        visibility: visible !important;
+
+        animation: none !important;
+        transition: none !important;
+
+        transform: none !important;
+
+        will-change: auto !important;
+    }
+
+}
