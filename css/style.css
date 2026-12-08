@@ -430,10 +430,10 @@ h1 span {
     object-fit: contain;
     object-position: bottom;
 
-    filter: drop-shadow(0 0 35px #00c8ff20);
-
     animation: doctorReveal 1.4s ease both;
-    will-change: transform;
+
+    filter: none;
+    -webkit-filter: none;
 }
 
 /* ========================================
@@ -631,14 +631,12 @@ h1 span {
 @keyframes doctorReveal {
     from {
         opacity: 0;
-        scale: .95;
-        filter: blur(10px);
+        transform: scale(.95);
     }
 
     to {
         opacity: 1;
-        scale: 1;
-        filter: drop-shadow(0 0 35px #00c8ff20);
+        transform: scale(1);
     }
 }
 
@@ -839,18 +837,16 @@ h1 span {
 
 }
 
+
 /* ========================================
-   CORREÇÃO MOBILE — SAFARI / IOS
+   COMPATIBILIDADE MOBILE — SAFARI / IOS
 ======================================== */
 
-@media (max-width: 768px) {
+@media (max-width: 850px) {
 
-    img[src*="doutor"] {
+    .hero .doctor-image {
         filter: none !important;
         -webkit-filter: none !important;
-
-        backdrop-filter: none !important;
-        -webkit-backdrop-filter: none !important;
 
         opacity: 1 !important;
         visibility: visible !important;
@@ -859,8 +855,35 @@ h1 span {
         transition: none !important;
 
         transform: none !important;
-
         will-change: auto !important;
     }
 
+    .hero .doctor-wrapper {
+        filter: none !important;
+        -webkit-filter: none !important;
+
+        -webkit-mask-image: linear-gradient(
+            to bottom,
+            black 75%,
+            transparent 100%
+        );
+
+        mask-image: linear-gradient(
+            to bottom,
+            black 75%,
+            transparent 100%
+        );
+    }
+
+    .hero .floating-card {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+
+        background: rgba(12, 23, 35, .95);
+    }
+
+    .hero .visual-glow {
+        filter: none;
+        -webkit-filter: none;
+    }
 }
