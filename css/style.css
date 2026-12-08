@@ -931,3 +931,43 @@ h1 span {
     }
 
 }
+/* ========================================
+   IDENTIDADE VISUAL — LOGO OFICIAL
+======================================== */
+
+.brand-logo {
+    display: inline-block;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: -1.5px;
+    line-height: 1.1;
+    color: #F1F5F9;
+    text-decoration: none;
+}
+
+.brand-logo span {
+    color: #00C8FF;
+    font-weight: 700;
+}
+
+.brand-logo small {
+    display: block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 8px;
+    font-weight: 400;
+    letter-spacing: 2.5px;
+    color: #8C9EAF;
+    margin-top: 7px;
+}
+
+@media (max-width: 480px) {
+    .brand-logo {
+        font-size: 22px;
+    }
+
+    .brand-logo small {
+        font-size: 7px;
+        letter-spacing: 2px;
+    }
+}
