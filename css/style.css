@@ -1,0 +1,840 @@
+
+/* ========================================
+   THEO VALEN — NEO DENTAL TECH
+======================================== */
+
+:root {
+    --background: #080D14;
+    --titanium: #172330;
+    --blue: #00C8FF;
+    --ice: #A5E8FF;
+    --white: #F1F5F9;
+    --muted: #8C9EAF;
+
+    --font-title: 'Space Grotesk', sans-serif;
+    --font-body: 'Manrope', sans-serif;
+    --font-tech: 'IBM Plex Mono', monospace;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--background);
+    color: var(--white);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+}
+
+::selection {
+    background: var(--blue);
+    color: var(--background);
+}
+
+/* ========================================
+   HEADER
+======================================== */
+
+.header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 26px 6%;
+    border-bottom: 1px solid #ffffff12;
+}
+
+.logo {
+    font-family: var(--font-title);
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: -1.5px;
+}
+
+.logo span {
+    color: var(--blue);
+}
+
+.logo small {
+    display: block;
+    color: var(--muted);
+    font-family: var(--font-tech);
+    font-size: 8px;
+    font-weight: 400;
+    letter-spacing: 2.5px;
+    margin-top: 3px;
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.navigation a {
+    font-size: 13px;
+    color: var(--muted);
+    transition: .3s;
+}
+
+.navigation a:hover {
+    color: var(--blue);
+}
+
+.header-button {
+    padding: 13px 20px;
+    border: 1px solid #00c8ff50;
+    font-size: 12px;
+    transition: .3s;
+}
+
+.header-button span {
+    color: var(--blue);
+    margin-left: 8px;
+}
+
+.header-button:hover {
+    background: #00c8ff15;
+    border-color: var(--blue);
+}
+
+.menu-toggle {
+    display: none;
+}
+
+/* ========================================
+   HERO
+======================================== */
+
+.hero {
+    min-height: 100svh;
+    position: relative;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at 78% 45%,
+            #102b3d,
+            #080D14 65%
+        );
+
+    display: flex;
+    align-items: center;
+}
+
+.background-grid {
+    position: absolute;
+    inset: 0;
+
+    background-image:
+        linear-gradient(#ffffff06 1px, transparent 1px),
+        linear-gradient(90deg, #ffffff06 1px, transparent 1px);
+
+    background-size: 65px 65px;
+
+    mask-image: linear-gradient(
+        90deg,
+        transparent,
+        black
+    );
+
+    pointer-events: none;
+}
+
+.ambient-light {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    right: -200px;
+    top: -250px;
+
+    background: #00c8ff;
+    opacity: .06;
+    filter: blur(130px);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+#particles {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.hero-container {
+    width: 100%;
+    min-height: 100svh;
+    padding: 120px 6% 80px;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+
+    position: relative;
+    z-index: 2;
+}
+
+/* ========================================
+   CONTEÚDO
+======================================== */
+
+.hero-content {
+    position: relative;
+    z-index: 10;
+}
+
+.eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: var(--blue);
+    font-family: var(--font-tech);
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 28px;
+
+    animation: reveal .8s ease both;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--blue);
+    box-shadow: 0 0 15px var(--blue);
+
+    animation: pulse 2s infinite;
+}
+
+h1 {
+    font-family: var(--font-title);
+    font-size: clamp(48px, 5.8vw, 100px);
+    font-weight: 500;
+    letter-spacing: -.065em;
+    line-height: 1.03;
+
+    animation: reveal 1s .15s ease both;
+}
+
+h1 span {
+    background: linear-gradient(
+        120deg,
+        #00C8FF,
+        #A5E8FF
+    );
+
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero-description {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.9;
+    max-width: 430px;
+    margin: 28px 0;
+
+    animation: reveal 1s .3s ease both;
+}
+
+.hero-buttons {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+
+    animation: reveal 1s .45s ease both;
+}
+
+.primary-button {
+    position: relative;
+    overflow: hidden;
+
+    background: var(--blue);
+    color: var(--background);
+
+    display: inline-flex;
+    align-items: center;
+    gap: 25px;
+
+    padding: 18px 23px;
+    font-size: 13px;
+    font-weight: 800;
+
+    transition: box-shadow .3s, transform .3s;
+}
+
+.primary-button:hover {
+    box-shadow: 0 0 35px #00c8ff50;
+    transform: translateY(-4px);
+}
+
+.primary-button span {
+    font-size: 18px;
+}
+
+.explore-button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--muted);
+    transition: .3s;
+}
+
+.explore-button:hover {
+    color: var(--blue);
+}
+
+.play-icon {
+    display: grid;
+    place-items: center;
+    width: 35px;
+    height: 35px;
+    border: 1px solid #00c8ff40;
+    border-radius: 50%;
+    color: var(--blue);
+}
+
+.hero-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-top: 45px;
+
+    animation: reveal 1s .6s ease both;
+}
+
+.feature {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.feature span {
+    font-family: var(--font-tech);
+    color: var(--blue);
+    margin-right: 6px;
+}
+
+/* ========================================
+   VISUAL DO PROFISSIONAL
+======================================== */
+
+.hero-visual {
+    position: relative;
+    height: min(740px, 76vh);
+    min-height: 550px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    isolation: isolate;
+}
+
+.visual-glow {
+    position: absolute;
+    width: 80%;
+    aspect-ratio: 1;
+
+    background: radial-gradient(
+        circle,
+        #00c8ff25,
+        transparent 70%
+    );
+
+    filter: blur(30px);
+    z-index: -1;
+}
+
+.halo {
+    position: absolute;
+    aspect-ratio: 1;
+    border: 1px solid #00c8ff30;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.halo-one {
+    width: 85%;
+}
+
+.halo-two {
+    width: 73%;
+    border-style: dashed;
+    animation: rotate 60s linear infinite;
+}
+
+.halo-three {
+    width: 95%;
+    border-color: #00c8ff12;
+}
+
+.halo-two::before {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: 50%;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--blue);
+    box-shadow: 0 0 20px var(--blue);
+}
+
+.doctor-wrapper {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+
+    mask-image: linear-gradient(
+        to bottom,
+        black 75%,
+        transparent 100%
+    );
+}
+
+.doctor-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: bottom;
+
+    filter: drop-shadow(0 0 35px #00c8ff20);
+
+    animation: doctorReveal 1.4s ease both;
+    will-change: transform;
+}
+
+/* ========================================
+   ELEMENTOS HOLOGRÁFICOS
+======================================== */
+
+.crosshair {
+    position: absolute;
+    color: var(--blue);
+    font-family: var(--font-tech);
+    font-size: 22px;
+    opacity: .5;
+}
+
+.crosshair-top {
+    top: 10%;
+    right: 10%;
+}
+
+.crosshair-bottom {
+    bottom: 15%;
+    left: 5%;
+}
+
+.vertical-text {
+    position: absolute;
+    right: -15px;
+    top: 30%;
+
+    writing-mode: vertical-rl;
+
+    font-family: var(--font-tech);
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #00c8ff70;
+}
+
+.scanner {
+    position: absolute;
+    top: 15%;
+    width: 85%;
+    height: 1px;
+    z-index: 3;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #00c8ff80,
+        transparent
+    );
+
+    box-shadow: 0 0 15px #00c8ff40;
+    pointer-events: none;
+
+    animation: scan 8s ease-in-out infinite;
+}
+
+.floating-card {
+    position: absolute;
+    z-index: 5;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    background: #0c1723b8;
+    backdrop-filter: blur(18px);
+    border: 1px solid #00c8ff30;
+    padding: 15px 18px;
+
+    box-shadow: 0 15px 40px #00000030;
+
+    animation: floating 5s ease-in-out infinite;
+}
+
+.card-top {
+    top: 23%;
+    right: -2%;
+}
+
+.card-bottom {
+    bottom: 28%;
+    left: -3%;
+    animation-delay: -2s;
+}
+
+.card-icon {
+    color: var(--blue);
+    font-size: 26px;
+}
+
+.floating-card small {
+    display: block;
+    color: var(--blue);
+    font-family: var(--font-tech);
+    font-size: 8px;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+
+.floating-card strong {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* ========================================
+   IDENTIFICAÇÃO DO PROFISSIONAL
+======================================== */
+
+.doctor-info {
+    position: absolute;
+    bottom: 3%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 90%;
+    z-index: 6;
+    text-align: center;
+}
+
+.doctor-info span {
+    font-family: var(--font-tech);
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--blue);
+}
+
+.doctor-info h2 {
+    font-family: var(--font-title);
+    font-size: 32px;
+    font-weight: 500;
+    letter-spacing: -1px;
+    margin: 8px 0;
+}
+
+.doctor-info p {
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+/* ========================================
+   BARRA INFERIOR
+======================================== */
+
+.hero-footer {
+    position: absolute;
+    bottom: 0;
+    left: 6%;
+    right: 6%;
+    z-index: 10;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 20px 0;
+    border-top: 1px solid #ffffff15;
+
+    font-family: var(--font-tech);
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: var(--muted);
+}
+
+.scroll-indicator {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.scroll-line {
+    width: 1px;
+    height: 22px;
+    background: var(--blue);
+    animation: pulse 2s infinite;
+}
+
+/* ========================================
+   ANIMAÇÕES
+======================================== */
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes doctorReveal {
+    from {
+        opacity: 0;
+        scale: .95;
+        filter: blur(10px);
+    }
+
+    to {
+        opacity: 1;
+        scale: 1;
+        filter: drop-shadow(0 0 35px #00c8ff20);
+    }
+}
+
+@keyframes pulse {
+    50% {
+        opacity: .3;
+    }
+}
+
+@keyframes rotate {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes floating {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes scan {
+    0%, 100% {
+        top: 15%;
+        opacity: 0;
+    }
+
+    20%, 80% {
+        opacity: .7;
+    }
+
+    50% {
+        top: 80%;
+    }
+}
+
+/* ========================================
+   RESPONSIVIDADE
+======================================== */
+
+@media (max-width: 1100px) {
+
+    .navigation {
+        gap: 20px;
+    }
+
+    .hero-container {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .floating-card {
+        padding: 12px;
+    }
+
+    .floating-card strong {
+        font-size: 10px;
+    }
+
+}
+
+@media (max-width: 850px) {
+
+    .header {
+        padding: 20px 5%;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    .header-button {
+        display: none;
+    }
+
+    .menu-toggle {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+        background: transparent;
+        border: none;
+        padding: 12px;
+        cursor: pointer;
+    }
+
+    .menu-toggle span {
+        display: block;
+        width: 26px;
+        height: 2px;
+        background: var(--blue);
+    }
+
+    .navigation {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+
+        flex-direction: column;
+        align-items: flex-start;
+
+        background: #080D14f5;
+        padding: 30px 6%;
+        border-bottom: 1px solid #00c8ff30;
+    }
+
+    .navigation.active {
+        display: flex;
+    }
+
+    .hero-container {
+        grid-template-columns: 1fr;
+        padding: 130px 6% 90px;
+    }
+
+    h1 {
+        font-size: clamp(45px, 10vw, 75px);
+    }
+
+    .hero-visual {
+        height: 580px;
+        min-height: 0;
+        margin-top: 25px;
+    }
+
+    .doctor-image {
+        width: 90%;
+    }
+
+    .hero-footer > span:first-child {
+        display: none;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .eyebrow {
+        font-size: 9px;
+        letter-spacing: 1.5px;
+    }
+
+    .hero-description {
+        font-size: 14px;
+    }
+
+    .hero-visual {
+        height: 440px;
+    }
+
+    .floating-card {
+        padding: 10px;
+        gap: 7px;
+    }
+
+    .floating-card small {
+        font-size: 7px;
+    }
+
+    .floating-card strong {
+        font-size: 9px;
+    }
+
+    .card-icon {
+        font-size: 18px;
+    }
+
+    .doctor-info h2 {
+        font-size: 27px;
+    }
+
+    .vertical-text {
+        display: none;
+    }
+
+    .hero-features {
+        gap: 15px;
+    }
+
+    .hero-footer {
+        font-size: 8px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+}

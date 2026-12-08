@@ -1,0 +1,457 @@
+/* ========================================
+   BLOCO 02 — INSIDE THE IMPLANT
+======================================== */
+
+.implant-section {
+    position: relative;
+    overflow: hidden;
+    padding: 110px 6% 30px;
+    background: radial-gradient(
+        ellipse at 25% 55%,
+        #102b3d,
+        #080D14 60%
+    );
+    border-top: 1px solid #00c8ff20;
+}
+
+.implant-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(#ffffff05 1px, transparent 1px),
+        linear-gradient(90deg, #ffffff05 1px, transparent 1px);
+    background-size: 65px 65px;
+    pointer-events: none;
+    mask-image: linear-gradient(black, transparent);
+}
+
+.implant-heading {
+    position: relative;
+    text-align: center;
+    max-width: 850px;
+    margin: 0 auto 60px;
+}
+
+.implant-eyebrow {
+    font-family: var(--font-tech);
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--blue);
+}
+
+.implant-heading h2 {
+    font-family: var(--font-title);
+    font-size: clamp(36px, 5vw, 75px);
+    font-weight: 500;
+    letter-spacing: -.055em;
+    line-height: 1.1;
+    margin: 22px 0;
+}
+
+.implant-heading h2 span {
+    color: var(--blue);
+}
+
+.implant-heading p {
+    max-width: 520px;
+    margin: auto;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* LAYOUT PRINCIPAL */
+
+.implant-layout {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 70px;
+    align-items: center;
+    max-width: 1350px;
+    margin: auto;
+}
+
+/* AMBIENTE 3D */
+
+.implant-stage {
+    position: relative;
+    height: 650px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #00c8ff20;
+    background: radial-gradient(
+        circle,
+        #00c8ff0c,
+        transparent 65%
+    );
+    overflow: hidden;
+}
+
+#implant-model {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: calc(100% - 115px);
+    z-index: 2;
+    cursor: grab;
+    touch-action: none;
+}
+
+#implant-model:active {
+    cursor: grabbing;
+}
+
+.implant-orbit {
+    position: absolute;
+    aspect-ratio: 1;
+    top: 41%;
+    left: 50%;
+    translate: -50% -50%;
+    border-radius: 50%;
+    border: 1px solid #00c8ff20;
+    pointer-events: none;
+}
+
+.orbit-a {
+    width: 70%;
+}
+
+.orbit-b {
+    width: 85%;
+    border-style: dashed;
+    animation: rotate 60s linear infinite;
+}
+
+.orbit-c {
+    width: 95%;
+    border-color: #00c8ff0a;
+}
+
+.implant-axis {
+    position: absolute;
+    top: 12%;
+    bottom: 25%;
+    left: 50%;
+    border-left: 1px dashed #00c8ff30;
+}
+
+.model-status {
+    position: absolute;
+    top: 22px;
+    left: 22px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--blue);
+    font: 9px var(--font-tech);
+    letter-spacing: 2px;
+    pointer-events: none;
+}
+
+.model-status span {
+    width: 6px;
+    height: 6px;
+    background: var(--blue);
+    border-radius: 50%;
+    box-shadow: 0 0 12px var(--blue);
+    animation: pulse 2s infinite;
+}
+
+.model-instruction {
+    position: absolute;
+    bottom: 132px;
+    font: 9px var(--font-tech);
+    color: var(--muted);
+    letter-spacing: 2px;
+    pointer-events: none;
+}
+
+/* CONTROLES */
+
+.implant-controls {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 20px 25px;
+    background: #080d14c9;
+    border-top: 1px solid #00c8ff20;
+    z-index: 5;
+}
+
+.range-labels,
+.range-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--muted);
+    font: 10px var(--font-tech);
+}
+
+#implant-range {
+    width: 100%;
+    margin: 14px 0;
+    accent-color: var(--blue);
+    cursor: pointer;
+}
+
+#implant-reset {
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    font-size: 11px;
+    cursor: pointer;
+}
+
+#implant-reset:hover {
+    color: var(--blue);
+}
+
+#implant-percentage {
+    color: var(--blue);
+}
+
+/* INFORMAÇÕES TÉCNICAS */
+
+.technical-label {
+    display: block;
+    font: 10px var(--font-tech);
+    letter-spacing: 2px;
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+.implant-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.implant-option {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 24px 20px;
+    text-align: left;
+    color: var(--white);
+    background: #ffffff03;
+    border: 1px solid #ffffff12;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.implant-option:hover,
+.implant-option.active {
+    border-color: #00c8ff70;
+    background: #00c8ff09;
+}
+
+.part-number {
+    font: 24px var(--font-title);
+    color: var(--blue);
+}
+
+.implant-option strong {
+    display: block;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.implant-option small {
+    display: block;
+    margin-top: 5px;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.part-arrow {
+    margin-left: auto;
+    color: var(--blue);
+}
+
+.part-description {
+    min-height: 180px;
+    margin-top: 35px;
+    padding-left: 22px;
+    border-left: 2px solid var(--blue);
+}
+
+.part-description > span {
+    font: 10px var(--font-tech);
+    color: var(--blue);
+    letter-spacing: 1px;
+}
+
+.part-description h3 {
+    font-family: var(--font-title);
+    font-size: 30px;
+    font-weight: 500;
+    letter-spacing: -1px;
+    margin: 12px 0;
+}
+
+.part-description p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.implant-disclaimer {
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.7;
+    margin-top: 20px;
+}
+
+/* RODAPÉ DO BLOCO */
+
+.implant-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 70px;
+    padding-top: 22px;
+    border-top: 1px solid #ffffff15;
+    color: var(--muted);
+    font: 9px var(--font-tech);
+    letter-spacing: 1px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 900px) {
+
+    .implant-section {
+        padding-top: 80px;
+    }
+
+    .implant-layout {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .implant-stage {
+        height: 580px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .implant-heading {
+        margin-bottom: 35px;
+    }
+
+    .implant-heading h2 br {
+        display: none;
+    }
+
+    .implant-stage {
+        height: 470px;
+    }
+
+    .implant-option {
+        padding: 20px 15px;
+    }
+
+    .implant-option strong {
+        font-size: 14px;
+    }
+
+    .model-status {
+        font-size: 8px;
+    }
+
+    .implant-footer {
+        font-size: 8px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .implant-section * {
+        animation: none !important;
+        transition: none !important;
+    }
+
+}
+#implant-model {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: calc(100% - 125px);
+    z-index: 3;
+}
+
+.implant-orbit,
+.implant-axis,
+.implant-grid {
+    pointer-events: none;
+}
+
+.implant-information {
+    position: relative;
+    z-index: 10;
+}
+
+.implant-option {
+    position: relative;
+    z-index: 11;
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+.implant-controls {
+    z-index: 15;
+}
+
+
+/* REALISTIC IMPLANT V3 */
+
+.implant-stage {
+    background:
+        radial-gradient(
+            ellipse at 50% 35%,
+            #193747 0%,
+            #0c1925 45%,
+            #080d14 85%
+        );
+}
+
+.implant-orbit {
+    border-color: #00c8ff18;
+}
+
+.implant-axis {
+    opacity: .4;
+}
+
+#implant-model {
+    filter: drop-shadow(
+        0 15px 25px rgba(0, 0, 0, .25)
+    );
+}
+
+.implant-option.active {
+    background: linear-gradient(
+        90deg,
+        #00c8ff10,
+        transparent
+    );
+
+    border-color: #00c8ff65;
+
+    box-shadow:
+        inset 3px 0 0 #00c8ff,
+        0 0 25px #00c8ff08;
+}
+
+#implant-range {
+    accent-color: #00c8ff;
+}

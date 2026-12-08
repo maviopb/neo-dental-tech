@@ -1,0 +1,979 @@
+
+/* =========================================
+   BLOCO 06 — BEHIND THE SCIENCE
+========================================= */
+
+.specialist-section {
+    --specialist-blue: #00c8ff;
+
+    position: relative;
+    overflow: hidden;
+    padding: 120px 6% 30px;
+    background: #080d14;
+    color: #f5f8ff;
+    border-top: 1px solid #ffffff15;
+}
+
+.specialist-grid {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    background-image:
+        linear-gradient(#ffffff04 1px, transparent 1px),
+        linear-gradient(90deg, #ffffff04 1px, transparent 1px);
+
+    background-size: 65px 65px;
+}
+
+/* CABEÇALHO */
+
+.specialist-heading {
+    position: relative;
+    text-align: center;
+    margin: 0 auto 80px;
+}
+
+.specialist-label {
+    color: var(--specialist-blue);
+    font: 10px var(--font-tech, monospace);
+    letter-spacing: 3px;
+}
+
+.specialist-heading h2 {
+    font-family: var(--font-title, sans-serif);
+    font-size: clamp(36px, 5vw, 74px);
+    font-weight: 500;
+    letter-spacing: -.055em;
+    line-height: 1.1;
+    margin: 25px 0;
+}
+
+.specialist-heading h2 span {
+    color: var(--specialist-blue);
+}
+
+.specialist-heading p {
+    color: #91a6b8;
+    font-size: 14px;
+}
+
+/* LAYOUT PRINCIPAL */
+
+.specialist-layout {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 80px;
+    max-width: 1350px;
+    margin: auto;
+}
+
+/* RETRATO CINEMATOGRÁFICO */
+
+.specialist-portrait {
+    --mouse-x: 50%;
+    --mouse-y: 50%;
+    --move-x: 0px;
+    --move-y: 0px;
+
+    position: relative;
+    min-height: 720px;
+    overflow: hidden;
+    isolation: isolate;
+
+    border: 1px solid #00c8ff30;
+
+    background: radial-gradient(
+        ellipse at center,
+        #123747,
+        #0b1823 55%,
+        #080d14 90%
+    );
+}
+
+.specialist-glow {
+    position: absolute;
+    inset: 0;
+
+    background: radial-gradient(
+        circle at var(--mouse-x) var(--mouse-y),
+        #00c8ff30,
+        transparent 55%
+    );
+
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* ÓRBITAS HOLOGRÁFICAS */
+
+.specialist-orbit {
+    position: absolute;
+    top: 43%;
+    left: 50%;
+    aspect-ratio: 1;
+    border: 1px solid #00c8ff25;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+.orbit-one {
+    width: 75%;
+}
+
+.orbit-two {
+    width: 90%;
+    border-style: dashed;
+    animation: specialistRotate 45s linear infinite;
+}
+
+.orbit-three {
+    width: 105%;
+    opacity: .4;
+}
+
+@keyframes specialistRotate {
+    from {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+/* FOTOGRAFIA */
+
+.specialist-image {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+
+    transform: translate(
+        var(--move-x),
+        var(--move-y)
+    );
+
+    transition: transform .2s ease-out;
+}
+
+.specialist-image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+    object-position: center bottom;
+
+    filter: drop-shadow(
+        0 0 35px #00c8ff15
+    );
+}
+
+.specialist-portrait::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+
+    background: linear-gradient(
+        0deg,
+        #080d14 0%,
+        #080d14bb 12%,
+        transparent 45%
+    );
+}
+
+/* ELEMENTOS TÉCNICOS */
+
+.specialist-cross {
+    position: absolute;
+    color: var(--specialist-blue);
+    font: 20px monospace;
+    z-index: 4;
+}
+
+.cross-one {
+    top: 25px;
+    left: 25px;
+}
+
+.cross-two {
+    top: 25px;
+    right: 25px;
+}
+
+.specialist-identification {
+    position: absolute;
+    bottom: 35px;
+    left: 30px;
+    z-index: 5;
+}
+
+.specialist-identification > span {
+    color: var(--specialist-blue);
+    font: 9px var(--font-tech, monospace);
+    letter-spacing: 2px;
+}
+
+.specialist-identification h3 {
+    font-family: var(--font-title, sans-serif);
+    font-size: clamp(28px, 3vw, 45px);
+    font-weight: 500;
+    letter-spacing: -2px;
+    margin: 15px 0 8px;
+}
+
+.specialist-identification p {
+    color: #91a6b8;
+    font: 10px var(--font-tech, monospace);
+    letter-spacing: 3px;
+}
+
+.specialist-coordinate {
+    position: absolute;
+    right: 25px;
+    bottom: 35px;
+    z-index: 5;
+
+    color: #91a6b8;
+    font: 8px var(--font-tech, monospace);
+    line-height: 1.8;
+    text-align: right;
+}
+
+/* CONTEÚDO */
+
+.specialist-content h3 {
+    font-family: var(--font-title, sans-serif);
+    font-size: clamp(30px, 3.5vw, 48px);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -2px;
+    margin: 25px 0;
+}
+
+.specialist-content h3 span {
+    display: block;
+    color: var(--specialist-blue);
+}
+
+.specialist-description {
+    color: #91a6b8;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* CARDS INTERATIVOS */
+
+.specialist-values {
+    display: grid;
+    gap: 12px;
+    margin: 35px 0;
+}
+
+.specialist-value {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    padding: 20px;
+
+    text-align: left;
+    color: #f5f8ff;
+    background: #ffffff03;
+    border: 1px solid #ffffff15;
+
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.specialist-value:hover,
+.specialist-value.active {
+    background: linear-gradient(
+        90deg,
+        #00c8ff12,
+        transparent
+    );
+
+    border-color: #00c8ff70;
+    box-shadow: inset 3px 0 0 #00c8ff;
+}
+
+.value-number {
+    color: var(--specialist-blue);
+    font: 25px var(--font-tech, monospace);
+}
+
+.specialist-value h4 {
+    font-family: var(--font-title, sans-serif);
+    font-size: 18px;
+    font-weight: 500;
+    margin: 0 0 6px;
+}
+
+.specialist-value small {
+    color: #91a6b8;
+    font: 8px var(--font-tech, monospace);
+    letter-spacing: 1.5px;
+}
+
+.value-arrow {
+    margin-left: auto;
+    color: var(--specialist-blue);
+    font-size: 18px;
+}
+
+/* INFORMAÇÕES DINÂMICAS */
+
+.specialist-detail {
+    min-height: 145px;
+    border-left: 2px solid var(--specialist-blue);
+    padding: 12px 22px;
+    margin-bottom: 30px;
+}
+
+.specialist-detail > span {
+    color: var(--specialist-blue);
+    font: 9px var(--font-tech, monospace);
+    letter-spacing: 2px;
+}
+
+.specialist-detail h4 {
+    font-size: 23px;
+    font-weight: 500;
+    letter-spacing: -.7px;
+    margin: 15px 0;
+}
+
+.specialist-detail p {
+    color: #91a6b8;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* BOTÃO */
+
+.specialist-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 25px;
+
+    color: #080d14;
+    background: var(--specialist-blue);
+    text-decoration: none;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    transition: .3s;
+}
+
+.specialist-cta:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 30px #00c8ff40;
+}
+
+.specialist-cta span {
+    font-size: 22px;
+}
+
+/* ANIMAÇÃO DE ENTRADA */
+
+.specialist-ready .specialist-portrait,
+.specialist-ready .specialist-content {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity .9s, transform .9s;
+}
+
+.specialist-ready.specialist-visible .specialist-portrait,
+.specialist-ready.specialist-visible .specialist-content {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.specialist-ready.specialist-visible .specialist-content {
+    transition-delay: .15s;
+}
+
+/* RODAPÉ */
+
+.specialist-footer {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 70px;
+    padding-top: 25px;
+    border-top: 1px solid #ffffff15;
+
+    color: #91a6b8;
+    font: 9px var(--font-tech, monospace);
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 1000px) {
+
+    .specialist-layout {
+        gap: 40px;
+    }
+
+    .specialist-portrait {
+        min-height: 650px;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .specialist-section {
+        padding: 80px 5% 25px;
+    }
+
+    .specialist-heading {
+        margin-bottom: 45px;
+    }
+
+    .specialist-heading h2 br {
+        display: none;
+    }
+
+    .specialist-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .specialist-portrait {
+        min-height: 560px;
+    }
+
+    .specialist-content {
+        padding-top: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .specialist-portrait {
+        min-height: 460px;
+    }
+
+    .specialist-coordinate {
+        display: none;
+    }
+
+    .specialist-identification {
+        bottom: 25px;
+        left: 20px;
+    }
+
+    .specialist-value {
+        padding: 17px;
+    }
+
+    .specialist-footer {
+        font-size: 7px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .specialist-section * {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .specialist-ready .specialist-portrait,
+    .specialist-ready .specialist-content {
+        opacity: 1;
+        transform: none;
+    }
+
+    .specialist-image {
+        transform: none;
+    }
+}
+
+/* ========================================
+   BLOCO 06 — EDITORIAL EXPERIENCE V2
+======================================== */
+
+.specialist-section {
+    padding: 100px 5% 30px;
+
+    background: radial-gradient(
+        ellipse at 50% 45%,
+        #102b3a 0%,
+        #0b1620 35%,
+        #080d14 75%
+    );
+}
+
+.specialist-layout {
+    max-width: 1600px;
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1.25fr)
+        minmax(0, 1fr);
+
+    align-items: center;
+    gap: 30px;
+    min-height: 800px;
+}
+
+/* TÍTULO À ESQUERDA */
+
+.specialist-heading {
+    text-align: left;
+    margin: 0;
+    position: relative;
+    z-index: 5;
+}
+
+.specialist-heading h2 {
+    font-size: clamp(35px, 3.8vw, 65px);
+    line-height: 1.08;
+    letter-spacing: -.055em;
+}
+
+.specialist-heading h2 br {
+    display: none;
+}
+
+.specialist-heading h2 span {
+    display: block;
+    margin-top: 12px;
+}
+
+.specialist-heading p {
+    max-width: 280px;
+    line-height: 1.9;
+}
+
+/* PROFISSIONAL CENTRALIZADO */
+
+.specialist-portrait {
+    min-height: 800px;
+    height: 100%;
+
+    border: none;
+    background: transparent;
+
+    overflow: visible;
+}
+
+.specialist-image {
+    inset: 0 -8%;
+}
+
+.specialist-image img {
+    object-fit: contain;
+    object-position: center bottom;
+
+    filter: drop-shadow(
+        0 0 50px #00c8ff20
+    );
+}
+
+.specialist-glow {
+    background: radial-gradient(
+        circle at var(--mouse-x) var(--mouse-y),
+        #00c8ff25,
+        transparent 65%
+    );
+}
+
+.specialist-orbit {
+    top: 45%;
+}
+
+.orbit-one {
+    width: 95%;
+}
+
+.orbit-two {
+    width: 115%;
+}
+
+.orbit-three {
+    width: 135%;
+    opacity: .25;
+}
+
+.specialist-cross {
+    display: none;
+}
+
+.specialist-coordinate {
+    display: none;
+}
+
+.specialist-identification {
+    left: 0;
+    right: 0;
+    bottom: 35px;
+
+    text-align: center;
+}
+
+.specialist-identification h3 {
+    font-size: clamp(30px, 3vw, 48px);
+}
+
+.specialist-portrait::after {
+    background: linear-gradient(
+        0deg,
+        #080d14 0%,
+        #080d14bb 10%,
+        transparent 35%
+    );
+}
+
+/* CONTEÚDO À DIREITA */
+
+.specialist-content {
+    position: relative;
+    z-index: 5;
+}
+
+.specialist-content h3 {
+    font-size: clamp(24px, 2.2vw, 36px);
+    letter-spacing: -1.5px;
+}
+
+.specialist-description {
+    font-size: 13px;
+}
+
+.specialist-values {
+    margin: 25px 0;
+}
+
+.specialist-value {
+    padding: 18px 15px;
+    background: #080d1460;
+    backdrop-filter: blur(15px);
+}
+
+.specialist-detail {
+    min-height: 130px;
+}
+
+.specialist-detail h4 {
+    font-size: 21px;
+}
+
+/* TABLETS */
+
+@media (max-width: 1100px) {
+
+    .specialist-layout {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+    }
+
+    .specialist-heading {
+        grid-column: 1 / -1;
+        text-align: center;
+        margin-bottom: 25px;
+    }
+
+    .specialist-heading p {
+        margin: auto;
+    }
+
+    .specialist-portrait {
+        min-height: 700px;
+    }
+}
+
+/* CELULARES */
+
+@media (max-width: 768px) {
+
+    .specialist-section {
+        padding: 70px 5% 25px;
+    }
+
+    .specialist-layout {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .specialist-heading {
+        grid-column: auto;
+        text-align: center;
+    }
+
+    .specialist-heading h2 {
+        font-size: clamp(34px, 9vw, 50px);
+    }
+
+    .specialist-portrait {
+        min-height: 500px;
+        height: 500px;
+    }
+
+    .specialist-image {
+        inset: 0;
+    }
+
+    .specialist-content {
+        padding-top: 25px;
+    }
+
+    .specialist-identification {
+        bottom: 20px;
+    }
+
+    .specialist-content h3 {
+        font-size: 30px;
+    }
+}
+
+/* ========================================
+   CORREÇÃO DEFINITIVA — BLOCO 06
+======================================== */
+
+.specialist-section .specialist-layout {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1.3fr)
+        minmax(0, 1fr);
+
+    grid-template-areas: "heading portrait content";
+
+    align-items: center;
+    gap: 35px;
+
+    width: 100%;
+    max-width: 1600px;
+    min-height: 750px;
+    margin: 0 auto;
+}
+
+/* COLUNA ESQUERDA */
+
+.specialist-layout > .specialist-heading {
+    grid-area: heading;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    text-align: left;
+    margin: 0;
+    padding: 0;
+}
+
+.specialist-heading h2 {
+    font-size: clamp(32px, 3.3vw, 60px);
+    line-height: 1.1;
+    overflow-wrap: break-word;
+}
+
+.specialist-heading h2 span {
+    display: block;
+    margin-top: 15px;
+}
+
+/* COLUNA CENTRAL */
+
+.specialist-layout > .specialist-portrait {
+    grid-area: portrait;
+    position: relative;
+    width: 100%;
+    height: 750px;
+    min-height: 750px;
+    min-width: 0;
+
+    border: none;
+    background: transparent;
+    overflow: hidden;
+}
+
+.specialist-image {
+    position: absolute;
+    inset: 0;
+}
+
+.specialist-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center bottom;
+}
+
+.specialist-identification {
+    left: 0;
+    right: 0;
+    bottom: 35px;
+    text-align: center;
+}
+
+/* COLUNA DIREITA */
+
+.specialist-layout > .specialist-content {
+    grid-area: content;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    padding: 0;
+    margin: 0;
+}
+
+.specialist-content h3 {
+    font-size: clamp(24px, 2.2vw, 36px);
+}
+
+.specialist-value {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* TABLETS */
+
+@media (max-width: 1100px) {
+
+    .specialist-section .specialist-layout {
+        grid-template-columns: 1fr 1fr;
+
+        grid-template-areas:
+            "heading heading"
+            "portrait content";
+
+        gap: 35px;
+    }
+
+    .specialist-layout > .specialist-heading {
+        text-align: center;
+    }
+
+    .specialist-heading p {
+        margin: 20px auto;
+    }
+
+    .specialist-layout > .specialist-portrait {
+        height: 650px;
+        min-height: 650px;
+    }
+}
+
+/* CELULARES */
+
+@media (max-width: 768px) {
+
+    .specialist-section .specialist-layout {
+        grid-template-columns: minmax(0, 1fr);
+
+        grid-template-areas:
+            "heading"
+            "portrait"
+            "content";
+
+        gap: 30px;
+    }
+
+    .specialist-layout > .specialist-heading {
+        text-align: center;
+    }
+
+    .specialist-layout > .specialist-portrait {
+        height: 500px;
+        min-height: 500px;
+    }
+
+    .specialist-heading h2 {
+        font-size: clamp(34px, 8vw, 50px);
+    }
+
+    .specialist-content h3 {
+        font-size: 30px;
+    }
+}
+
+/* ========================================
+   BLOCO 06 — FLUID PORTRAIT
+======================================== */
+
+.specialist-layout > .specialist-portrait {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    overflow: visible;
+}
+
+/* Remove o degradê retangular */
+
+.specialist-portrait::after {
+    content: none;
+}
+
+/* Degradê aplicado diretamente na fotografia */
+
+.specialist-image img {
+    display: block;
+    background: transparent;
+
+    -webkit-mask-image: linear-gradient(
+        to bottom,
+        #000 0%,
+        #000 65%,
+        rgba(0, 0, 0, .85) 78%,
+        rgba(0, 0, 0, .35) 92%,
+        transparent 100%
+    );
+
+    mask-image: linear-gradient(
+        to bottom,
+        #000 0%,
+        #000 65%,
+        rgba(0, 0, 0, .85) 78%,
+        rgba(0, 0, 0, .35) 92%,
+        transparent 100%
+    );
+
+    filter: none;
+}
+
+/* Iluminação mais ampla e difusa */
+
+.specialist-glow {
+    inset: -15% -25%;
+
+    background: radial-gradient(
+        ellipse at var(--mouse-x) var(--mouse-y),
+        rgba(0, 200, 255, .12) 0%,
+        rgba(0, 200, 255, .05) 35%,
+        transparent 70%
+    );
+
+    filter: blur(35px);
+}
+
+/* Círculos holográficos mais suaves */
+
+.specialist-orbit {
+    opacity: .45;
+}
+
+.orbit-three {
+    opacity: .15;
+}
+
+/* Identificação do profissional */
+
+.specialist-identification {
+    bottom: 30px;
+    z-index: 6;
+}
+
+.specialist-identification h3 {
+    text-shadow: 0 4px 25px #080d14;
+}
